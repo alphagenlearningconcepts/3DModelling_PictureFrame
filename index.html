@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AlphaGen | Picture Frame</title>
+<style>
+:root{--purple:#5E48C4;--deep:#1E1B4B;--mid:#7B6ED4;--pale:#EAE7FE;--ghost:#F5F4FF;--yellow:#FFD071;--mint:#4ADE80;--red:#F87171;--cyan:#59E4FB;--ink:#211b45}
+*{box-sizing:border-box}body{margin:0;background:#f5f3ff;color:var(--ink);font-family:Inter,ui-rounded,"Trebuchet MS",Arial,sans-serif;min-height:100vh}
+header{height:78px;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;color:#fff;background:#5E48C4;position:sticky;top:0;z-index:5}.brand{display:flex;gap:12px;align-items:center;font-weight:900}.logo{background:#FFD071;color:#211b45;padding:10px 16px;border-radius:28px;font-size:13px;letter-spacing:.4px}.brandText{font-size:18px}.counter{font-weight:1000;background:#3d2a9a;color:#FFD071;padding:10px 15px;border-radius:16px;font-size:19px}
+main{width:min(79vw,1450px);height:calc(100vh - 202px);margin:14px auto 0;background:#fff;border:1px solid #e9e5fb;border-radius:28px;box-shadow:0 10px 35px #4b3c9910;overflow-y:auto;overflow-x:hidden}.slide{display:none;min-height:100%;padding:26px clamp(18px,4vw,42px);background:#fff;border-radius:28px;position:relative;overflow:hidden}.slide.active{display:flex;flex-direction:column;animation:pop .3s ease}@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.head{text-align:center;margin-bottom:16px}.tag{display:inline-flex;background:var(--pale);color:var(--purple);font-weight:900;font-size:11px;letter-spacing:1px;padding:7px 11px;border-radius:20px}.head h1,.head h2{margin:9px 0 5px;color:var(--deep);font-size:clamp(26px,4vw,42px);line-height:1.06}.sub{margin:0;color:#645d83;font-size:clamp(14px,1.7vw,17px)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center;flex:1}.heroArt,.stage{background:linear-gradient(145deg,#f4f7ff,#e8edff);border:1px solid #dce3f7;border-radius:22px;min-height:260px;display:grid;place-items:center;position:relative;overflow:hidden;color:var(--deep)} .heroArt svg,.stage svg{width:100%;height:100%;min-height:260px}
+/* Slide 1: animated 3D frame assembly */
+#heroFrame{perspective:900px}
+#heroFrame .hero-float{transform-box:fill-box;transform-origin:center;animation:heroFloat 4.8s ease-in-out infinite}
+#heroFrame .hero-shadow{animation:shadowPulse 4.8s ease-in-out infinite}
+#heroFrame .hero-side{opacity:0;animation:framePartIn .75s cubic-bezier(.2,.8,.2,1) .15s forwards}
+#heroFrame .hero-face{opacity:0;animation:framePartIn .85s cubic-bezier(.2,.8,.2,1) .65s forwards}
+#heroFrame .hero-inner{opacity:0;animation:framePartIn .75s ease-out 1.15s forwards}
+#heroFrame .hero-glint{stroke-dasharray:520;stroke-dashoffset:520;animation:glintDraw 1.2s ease-out 2.05s forwards}
+@keyframes framePartIn{from{opacity:0;transform:translateY(22px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes detailIn{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+@keyframes glintDraw{to{stroke-dashoffset:0}}
+@keyframes heroFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+@keyframes shadowPulse{0%,100%{opacity:.18;transform:scaleX(1)}50%{opacity:.1;transform:scaleX(.9)}}.mission{background:#f2efff;border-radius:20px;padding:22px}.mission h3{font-size:23px;color:var(--deep);margin:0 0 10px}.mission p{line-height:1.5}.pillrow{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.pill{background:white;border:2px solid #e4defe;border-radius:14px;padding:9px 12px;font-weight:800;color:var(--purple)}
+.btn{border:0;border-radius:14px;padding:12px 18px;font-weight:900;cursor:pointer;background:var(--purple);color:white;box-shadow:0 4px 0 #3c2c91;transition:.15s}.btn:hover{transform:translateY(-2px)}.btn.yellow{background:var(--yellow);color:var(--deep);box-shadow:0 4px 0 #d6a641}.btn.light{background:#eeeaff;color:var(--purple);box-shadow:0 4px 0 #d4ccfb}.btn:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+.twocol,.warmgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1;min-height:0}.panel{background:#f4f1ff;border:1px solid #e5dfff;border-radius:20px;padding:17px;display:flex;flex-direction:column;gap:10px;min-width:0}.panel h3{margin:0;color:var(--deep)}.panel p{margin:2px 0;color:#645d83;line-height:1.4}.stage{min-height:230px;border-radius:16px}.stage.compact{min-height:190px}.size-stage{background:radial-gradient(ellipse at 50% 42%,#ffffff 0%,#f0f4ff 68%,#e8edff 100%)}.size-stage svg{min-height:270px}.sliderrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:800;color:var(--deep)}.sliderrow input{accent-color:var(--purple);flex:1;min-width:100px}.code{font-family:ui-monospace,Consolas,monospace;background:#292253;color:#fff;border-radius:12px;padding:12px;font-size:13px;line-height:1.8}.block{display:inline-block;background:#f49a43;color:#24153b;border-radius:7px;padding:4px 8px;font-weight:900;margin:2px}.block.purple{background:#a99aff}.block.blue{background:#65a9ff}.block.teal{background:#57d4c6}.block.green{background:#56c88b}.steps{display:grid;gap:9px}.stepCard{display:flex;gap:12px;align-items:center;padding:11px;border-radius:14px;background:white;border:2px solid #e8e2ff}.num{background:var(--yellow);color:var(--deep);font-weight:1000;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none}.stepCard strong{color:var(--deep)}.hint{background:#eaf7fb;border:1px solid #c5e3ee;border-radius:14px;padding:11px;color:#244b5b;font-weight:800}.feedback{min-height:28px;font-weight:850;color:var(--purple);padding:5px 2px}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.choice,.answer{border:2px solid #e3ddfb;background:white;border-radius:14px;padding:12px 8px;font-weight:900;color:var(--deep);cursor:pointer}.choice.selected,.answer.selected{border-color:var(--purple);background:#eae7fe}.choice:disabled,.answer:disabled{cursor:default}.choice small{display:block;color:#756c9b;font-weight:600}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;margin:12px auto;width:100%}.answer{font-size:15px;min-height:55px}.answer.correct{background:#dcfce7;border-color:#22c55e}.answer.wrong{background:#fee2e2;border-color:#ef4444}.quizQ{font-size:22px;font-weight:900;color:var(--deep);text-align:center;margin:12px 0}.progress{height:9px;background:#e6e0fa;border-radius:10px;overflow:hidden}.progress span{display:block;height:100%;background:var(--purple);width:0;transition:.3s}.score{text-align:center;font-weight:900;color:var(--purple)}.badge{background:#fff3cc;border-radius:14px;padding:10px 14px;color:#78531a;font-weight:900;display:inline-block}
+.actions{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:16px;gap:10px}.appFooter{height:90px;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e8e4f7;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;z-index:10}.footerDots{display:flex;align-items:center;justify-content:center;gap:8px}.footerDot{width:11px;height:11px;border:0;border-radius:50%;background:#d8d3e9;padding:0;cursor:pointer}.footerDot.active{width:27px;border-radius:12px;background:#5E48C4}.appFooter .btn{min-width:104px}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:20}.confetti-piece{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall var(--fall,3s) linear forwards}@keyframes fall{to{transform:translate(var(--drift,30px),105vh) rotate(760deg);opacity:.9}}.celebration{background:#fff3cc;color:#674719;border-radius:16px;padding:13px;text-align:center;font-weight:900;margin-top:12px}
+@media(max-width:760px){main{width:calc(100vw - 20px);height:calc(100vh - 164px);margin:10px auto;border-radius:20px}.slide{padding:20px 16px}.hero,.twocol,.warmgrid{grid-template-columns:1fr}.heroArt{min-height:190px}.choices{grid-template-columns:1fr 1fr}header{height:62px;padding:8px 12px}.brandText{display:none}.appFooter{height:92px;padding:12px 14px}.footerDots{gap:4px}.footerDot{width:8px;height:8px}.footerDot.active{width:20px}}
+</style></head>
+<body>
+<header><div class="brand"><span class="logo">ALPHAGEN</span><span class="brandText">Tinkercad Codeblocks · Picture Frame</span></div><span class="counter" id="counter">1 / 8</span></header>
+<main>
+<section class="slide active" id="s1"><div class="head"><span class="tag">DESIGN STUDIO</span><h1>Build a Picture Frame</h1><p class="sub"></p></div><div class="hero"><div class="heroArt"><svg id="heroFrame" viewBox="0 0 600 420" role="img" aria-label="Simple 3D yellow picture frame"><g id="heroDrawing"></g></svg></div><div class="mission"><h3>Today's Mission</h3><p>Use variables and repeat blocks to build a picture frame.</p><div class="pillrow"><span class="pill">Size variables</span><span class="pill">Repeat pattern</span><span class="pill">3D design</span></div></div></div></section>
+<section class="slide" id="s2"><div class="head"><span class="tag">WARM-UP</span><h2>Customized Rings Recall</h2><p class="sub"></p></div><div class="panel" style="max-width:820px;margin:auto;width:100%;flex:1;justify-content:center"><div class="score" id="warmCount">QUESTION 1 OF 5 · 0 / 5</div><div class="progress"><span id="warmProgress"></span></div><div class="quizQ" id="warmQuestion">Which shape makes a flat rectangular frame?</div><div class="answers" id="warmAnswers"></div><div class="feedback" id="warmFeedback" style="text-align:center"></div><div style="text-align:center"><button class="btn yellow" id="warmNext" onclick="nextWarm()" disabled>Next →</button></div></div></section>
+<section class="slide" id="s3"><div class="head"><span class="tag">VARIABLES · SIZE CONTROL</span><h2>One Frame, Many Sizes</h2><p class="sub"></p></div><div class="twocol"><div class="panel"><h3>Live frame preview</h3><div class="stage size-stage"><svg viewBox="0 0 600 420" role="img" aria-label="Live 3D picture frame with width, length and height indicators"><g id="sizeDrawing"></g></svg></div><label class="sliderrow">Width <input id="width" type="range" min="110" max="190" value="148" oninput="updateSize()"><b id="widthVal">148</b></label><label class="sliderrow">Length <input id="length" type="range" min="75" max="135" value="100" oninput="updateSize()"><b id="lengthVal">100</b></label><label class="sliderrow">Frame height <input id="frameHeight" type="range" min="2" max="10" value="4" oninput="updateSize()"><b id="heightVal">4</b></label></div><div class="panel"><h3>Variable blocks</h3><div class="code"><span class="block teal">Set PicXsize</span> to <span class="block blue" id="codeW">148</span><br><span class="block teal">Set PicYsize</span> to <span class="block blue" id="codeL">100</span><br><span class="block teal">Set FrameHeight</span> to <span class="block blue" id="codeH">4</span></div><div class="hint">A variable stores a number. Change it once to resize your design.</div><div class="feedback" id="sizeFeedback">Try making the frame wider.</div></div></div></section>
+<section class="slide" id="s4"><div class="head"><span class="tag">FRAME PARTS</span><h2>Two Layers Make the Frame</h2><p class="sub"></p></div><div class="twocol"><div class="panel"><div class="stage"><svg viewBox="0 0 600 420"><g id="layerDrawing"></g></svg></div><div class="choices"><button class="choice selected" id="baseBtn" onclick="showLayer('base')">Base<small>Yellow frame</small></button><button class="choice" id="overlayBtn" onclick="showLayer('overlay')">Overlay<small>Red cover</small></button><button class="choice" id="bothBtn" onclick="showLayer('both')">Both<small>Final look</small></button></div></div><div class="panel"><h3>What does each layout make?</h3><div class="steps"><div class="stepCard"><span class="num">1</span><div><strong>Base only</strong><small></small></div></div><div class="stepCard"><span class="num">2</span><div><strong>Snap-on Overlay only</strong><small></small></div></div><div class="stepCard"><span class="num">3</span><div><strong>Base + Snap-on Overlay together</strong><small></small></div></div></div><div class="hint">The same template can make different parts.</div></div></div></section>
+<section class="slide" id="s5"><div class="head"><span class="tag">REPEAT BLOCKS</span><h2>Repeat the Pins</h2><p class="sub"></p></div><div class="twocol"><div class="panel"><h3>Pin pattern preview</h3><div class="stage"><svg viewBox="0 0 600 420"><g id="pinDrawing"></g></svg></div><label class="sliderrow">Repeat count <input id="repeatCount" type="range" min="1" max="4" value="2" oninput="updatePins()"><b id="repeatVal">2</b></label><div class="feedback" id="pinFeedback">Two pins on each side pattern.</div></div><div class="panel"><h3>Repeat logic</h3><div class="code"><span class="block">Repeat</span> <span class="block blue" id="repeatCode">2</span> times<br>&nbsp;&nbsp;<span class="block">Add Cylinder</span><br>&nbsp;&nbsp;<span class="block purple">Move to pin position</span><br>&nbsp;&nbsp;<span class="block teal">Flip PinMove</span></div><div class="hint">A repeat block runs the same steps again and again.</div><p></p></div></div></section>
+<section class="slide" id="s6"><div class="head"><span class="tag">BUILD ORDER</span><h2>Put the Blocks Together</h2><p class="sub">Tap each step to reveal what it does.</p></div><div class="twocol"><div class="panel"><div class="stage"><svg viewBox="0 0 600 420"><g id="buildDrawing"></g></svg></div><div class="feedback" id="buildFeedback">Choose step 1 to begin.</div></div><div class="panel"><div class="steps"><button class="stepCard" onclick="buildStep(1)"><span class="num">1</span><div><strong>Set size variables</strong><small>Choose width and length</small></div></button><button class="stepCard" onclick="buildStep(2)"><span class="num">2</span><div><strong>Create the base</strong><small>Add the yellow frame</small></div></button><button class="stepCard" onclick="buildStep(3)"><span class="num">3</span><div><strong>Create the overlay</strong><small>Add the red cover</small></div></button><button class="stepCard" onclick="buildStep(4)"><span class="num">4</span><div><strong>Repeat the pins</strong><small>Place matching cylinders</small></div></button></div><div class="code" id="buildCode"><span class="block teal">Set PicXsize</span> · <span class="block teal">Set PicYsize</span></div></div></div></section>
+<section class="slide" id="s8"><div class="confetti" id="confetti"></div><div class="head"><span class="tag">MISSION COMPLETE</span><h2>Picture Frame Power Check</h2><p class="sub">Three fresh challenge questions!</p></div><div class="panel" style="max-width:850px;margin:0 auto;width:100%;flex:1;justify-content:center"><div class="progress"><span id="quizProgress"></span></div><div class="score" id="quizScore">QUESTION 1 OF 3 · 0 POINTS</div><div class="quizQ" id="quizQuestion"></div><div class="answers" id="quizAnswers"></div><div class="feedback" id="quizFeedback" style="text-align:center"></div><div style="text-align:center"><button class="btn yellow" id="quizNext" onclick="nextQuiz()" disabled>Next question →</button></div></div></section>
+</main>
+<footer class="appFooter"><button class="btn light" id="prev" onclick="go(current-1)" disabled>← Previous</button><div class="footerDots" id="dots"></div><button class="btn yellow" id="next" onclick="go(current+1)">Next →</button></footer>
+<script>
+let current=0,layerMode='base',buildDone=0;
+function frameSVG(w=148,l=100,mode='both',pins=true){
+ const sx=Math.max(.78,Math.min(1.12,w/148)),sy=Math.max(.78,Math.min(1.12,l/100));
+ const scale=`translate(300 210) scale(${sx} ${sy}) translate(-300 -210)`;
+ const red=`
+  <g filter="url(#softShadow)">
+   <!-- Solid upright red cover plate: no opening and no frame-like inner border -->
+   <rect x="112" y="88" width="376" height="240" rx="3"
+         fill="#a91529" transform="translate(0 12)"/>
+   <rect x="112" y="88" width="376" height="240" rx="3"
+         fill="#e51d32"/>
+   <path d="M116 92 H484" stroke="#ff9aa3" stroke-width="3" opacity=".8"/>
+   <path d="M112 328 H488 V340 H112 Z" fill="#971326" opacity=".95"/>
+   <path d="M112 88 V328" stroke="#b9152b" stroke-width="3" opacity=".65"/>
+  </g>`;
+ const yellow=`
+  <g filter="url(#softShadow)">
+   <!-- Straight-on rectangular base: identical border thickness on every side -->
+   <path d="M112 88 H488 V328 H112 Z M150 126 H450 V290 H150 Z"
+         fill="#9b7410" fill-rule="evenodd" transform="translate(0 12)"/>
+   <path d="M112 88 H488 V328 H112 Z M150 126 H450 V290 H150 Z"
+         fill="#ffd51b" fill-rule="evenodd" stroke="#5c563b" stroke-width="4" stroke-linejoin="round"/>
+   <!-- Inner bevel keeps the opening clear while preserving equal margins -->
+   <!-- Inner rim only: keep the centre transparent so the red cover behind shows through -->
+   <path d="M150 126 H450 V290 H150 Z"
+         fill="none" stroke="#b88712" stroke-width="5" stroke-linejoin="round"/>
+   <path d="M156 132 H444 V284 H156 Z"
+         fill="none" stroke="#fff3a0" stroke-width="3"/>
+   <path d="M112 328 H488 V340 H112 Z" fill="#d7a90b" opacity=".95"/>
+   <path d="M120 96 H480" stroke="#fff18a" stroke-width="3" opacity=".95"/>
+  </g>`;
+ const pinCount=typeof pins==='number'?Math.max(0,Math.min(4,pins)):(pins?2:0);
+ let pin='';
+ for(let i=0;i<pinCount;i++){
+   // Distribute pins vertically along the yellow side rails, inside the frame.
+   const yy=142+((i+1)/(pinCount+1))*132;
+   for(const xx of [131,469]){
+     pin+=`<g filter="url(#pinShadow)"><ellipse cx="${xx}" cy="${yy+3}" rx="8" ry="5" fill="#8b6810"/><rect x="${xx-7}" y="${yy-3}" width="14" height="6" rx="2" fill="#c49b14"/><ellipse cx="${xx}" cy="${yy-3}" rx="7" ry="5" fill="#fff08a" stroke="#6f5d20" stroke-width="2"/><ellipse cx="${xx-2}" cy="${yy-4}" rx="2" ry="1.3" fill="#fffbd0"/></g>`;
+   }
+ }
+ return `<defs>
+  <filter id="softShadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur"/><feOffset in="blur" dx="3" dy="8" result="offset"/><feComponentTransfer in="offset" result="shadow"><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="pinShadow" x="-60%" y="-80%" width="220%" height="260%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.5" result="b"/><feOffset dy="2"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <linearGradient id="workplane" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9f7fb"/><stop offset="1" stop-color="#c9e5ee"/></linearGradient>
+ </defs>
+ <rect x="42" y="48" width="516" height="330" rx="18" fill="#eef8fb" stroke="#c9e5ee" stroke-width="2"/>
+ <ellipse cx="300" cy="374" rx="265" ry="24" fill="#1d3150" opacity=".18"/>
+ <g transform="${scale}">
+  ${mode==='both'?red.replace('x="112" y="88" width="376" height="240"','x="102" y="78" width="396" height="260"').replace('M112 328 H488 V340 H112 Z','M102 338 H498 V350 H102 Z'):''}
+  ${mode==='overlay'?red:''}
+  ${mode==='both'||mode==='base'?yellow:''}
+  ${mode==='both'?pin:''}
+ </g>`;
+}
+
+
+function sizeFrameSVG(w=148,l=100,h=4){
+ // Front-facing upright frame: straight edges and a uniform border on all four sides.
+ const ratio=Math.max(.72,Math.min(1.8,w/Math.max(1,l)));
+ const maxW=360, maxH=260;
+ let outerW,outerH;
+ if(ratio>=maxW/maxH){outerW=maxW;outerH=maxW/ratio;}
+ else{outerH=maxH;outerW=maxH*ratio;}
+ const x=(600-outerW)/2, y=105+(maxH-outerH)/2;
+ const border=Math.max(18,Math.min(30,outerW*.085,outerH*.085));
+ const depth=5+(h-2)*1.25;
+ const ix=x+border, iy=y+border, iw=outerW-2*border, ih=outerH-2*border;
+ const fmt=n=>Number(n.toFixed(1));
+ return `<defs>
+ <linearGradient id="sfTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5a5"/><stop offset=".48" stop-color="#ffd32e"/><stop offset="1" stop-color="#e4a400"/></linearGradient>
+ <linearGradient id="sfSide" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d99c00"/><stop offset="1" stop-color="#936000"/></linearGradient>
+ <filter id="sfBlur"><feGaussianBlur stdDeviation="7"/></filter>
+ </defs>
+ <ellipse cx="300" cy="${fmt(y+outerH+depth+20)}" rx="${fmt(outerW*.43)}" ry="12" fill="#64748b" opacity=".18" filter="url(#sfBlur)"/>
+ <rect x="${fmt(x)}" y="${fmt(y+depth)}" width="${fmt(outerW)}" height="${fmt(outerH)}" rx="2" fill="url(#sfSide)"/>
+ <rect x="${fmt(x)}" y="${fmt(y)}" width="${fmt(outerW)}" height="${fmt(outerH)}" rx="2" fill="url(#sfTop)" stroke="#9b7414" stroke-width="3"/>
+ <rect x="${fmt(ix)}" y="${fmt(iy)}" width="${fmt(iw)}" height="${fmt(ih)}" fill="#eaf5fc" stroke="#b88712" stroke-width="3"/>
+ <rect x="${fmt(ix+3)}" y="${fmt(iy+3)}" width="${fmt(iw-6)}" height="${fmt(ih-6)}" fill="none" stroke="#fff8d1" stroke-width="2"/>
+ <path d="M${fmt(x)} ${fmt(y+outerH)}V${fmt(y+outerH+depth)}H${fmt(x+outerW)}V${fmt(y+outerH)}" fill="none" stroke="#936000" stroke-width="2"/>
+ <path d="M${fmt(x)} 76H${fmt(x+outerW)} M${fmt(x)} 69V83 M${fmt(x+outerW)} 69V83" stroke="#5e48c4" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+ <text x="300" y="59" fill="#4a3aad" font-size="16" font-weight="bold" text-anchor="middle">WIDTH · ${w}</text>
+ <path d="M${fmt(x+outerW+22)} ${fmt(y)}V${fmt(y+outerH)} M${fmt(x+outerW+16)} ${fmt(y)}H${fmt(x+outerW+28)} M${fmt(x+outerW+16)} ${fmt(y+outerH)}H${fmt(x+outerW+28)}" stroke="#5e48c4" stroke-width="2" fill="none"/>
+ <text x="${fmt(x+outerW+38)}" y="${fmt(y+outerH/2)}" fill="#4a3aad" font-size="13" font-weight="bold" text-anchor="middle" transform="rotate(90 ${fmt(x+outerW+38)} ${fmt(y+outerH/2)})">LENGTH · ${l}</text>
+ <text x="300" y="390" fill="#4a3aad" font-size="15" font-weight="bold" text-anchor="middle">FRAME HEIGHT · ${h}</text>`;
+}
+function drawSizePreview(w,l,h){
+ document.getElementById('sizeDrawing').innerHTML=sizeFrameSVG(w,l,h);
+}
+
+function draw(id,mode='both',w=148,l=100,pins=true){document.getElementById(id).innerHTML=frameSVG(w,l,mode,pins)}
+function drawHero(){
+ const g=document.getElementById('heroDrawing');
+ g.innerHTML=`
+ <defs>
+  <linearGradient id="heroGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7a0"/><stop offset=".42" stop-color="#ffd52e"/><stop offset="1" stop-color="#e4a900"/></linearGradient>
+  <linearGradient id="heroSide" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d89d00"/><stop offset="1" stop-color="#936300"/></linearGradient>
+  <linearGradient id="heroInside" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7fcff"/><stop offset="1" stop-color="#c8e3f5"/></linearGradient>
+  <linearGradient id="heroInnerWall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b98200"/><stop offset="1" stop-color="#f0bd19"/></linearGradient>
+  <filter id="heroDrop" x="-25%" y="-25%" width="150%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="13"/><feComponentTransfer><feFuncA type="linear" slope=".2"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs>
+ <ellipse class="hero-shadow" cx="300" cy="355" rx="205" ry="22" fill="#8795b5"/>
+ <g class="hero-float" filter="url(#heroDrop)">
+  <!-- thick underside gives the frame real depth -->
+  <path class="hero-side" d="M112 104 L488 104 L548 314 L52 314 Z M157 143 L443 143 L485 279 L115 279 Z" fill="url(#heroSide)" fill-rule="evenodd" transform="translate(0 18)"/>
+  <!-- single solid frame face with a true open centre -->
+  <path class="hero-face" d="M112 88 L488 88 L548 298 L52 298 Z M157 127 L443 127 L485 263 L115 263 Z" fill="url(#heroGold)" fill-rule="evenodd" stroke="#98721a" stroke-width="5" stroke-linejoin="round"/>
+  <!-- inner bevel and open picture window -->
+  <path class="hero-inner" d="M157 127 L443 127 L485 263 L115 263 Z" fill="url(#heroInside)" stroke="url(#heroInnerWall)" stroke-width="8" stroke-linejoin="round"/>
+  <path class="hero-inner" d="M166 137 L434 137 L472 253 L128 253 Z" fill="none" stroke="#fff4a4" stroke-width="3" opacity=".95"/>
+  <!-- highlight sweeps across the top and left edge -->
+  <path class="hero-glint" d="M126 101 L474 101 L525 282" fill="none" stroke="#fffbd0" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+ </g>`;
+}
+
+function go(n){
+ const slides=[...document.querySelectorAll('.slide')];
+ n=Math.max(0,Math.min(slides.length-1,Number(n)||0));
+ slides.forEach((s,i)=>s.classList.toggle('active',i===n));
+ current=n;
+ const slideNumbers=[1,2,3,4,5,6,8];
+ document.getElementById('counter').textContent=slideNumbers[n]+' / 8';
+ document.getElementById('prev').disabled=n===0;
+ document.getElementById('next').disabled=n===slides.length-1;
+ document.getElementById('next').textContent=n===slides.length-1?'Completed ✓':'Next →';
+ document.querySelectorAll('.footerDot').forEach((d,i)=>d.classList.toggle('active',i===n));
+ document.querySelector('main').scrollTop=0;
+}
+document.getElementById('dots').innerHTML=Array.from({length:7},(_,i)=>`<button class="footerDot ${i===0?'active':''}" aria-label="Slide ${i+1}" onclick="go(${i})"></button>`).join('');
+function updateSize(){const widthInput=document.getElementById('width');const lengthInput=document.getElementById('length');const heightInput=document.getElementById('frameHeight');const w=Number(widthInput.value),l=Number(lengthInput.value),h=Number(heightInput.value);document.getElementById('widthVal').textContent=w;document.getElementById('lengthVal').textContent=l;document.getElementById('heightVal').textContent=h;document.getElementById('codeW').textContent=w;document.getElementById('codeL').textContent=l;document.getElementById('codeH').textContent=h;drawSizePreview(w,l,h);document.getElementById('sizeFeedback').textContent=w>160?'Your frame is getting wider.':w<130?'Your frame is getting narrower.':''}
+function resetSize(){document.getElementById('width').value=148;document.getElementById('length').value=100;document.getElementById('frameHeight').value=4;updateSize()}
+function showLayer(m){layerMode=m;draw('layerDrawing',m,148,100,m==='both');['base','overlay','both'].forEach(x=>document.getElementById(x+'Btn').classList.toggle('selected',x===m))}
+function updatePins(){let n=+repeatCount.value;repeatVal.textContent=n;repeatCode.textContent=n;draw('pinDrawing','both',148,100,n);pinFeedback.textContent=`Repeat ${n} time${n===1?'':'s'}: matching 3D pins are added on both sides.`}
+function buildStep(n){
+ buildDone=Math.max(buildDone,n);
+ let msgs=['','Variables set: PicXsize and PicYsize hold the frame dimensions.','Base created: the yellow frame is added.','Overlay created: the cover is added.','Repeat block adds matching pin details.'];
+ buildFeedback.textContent=msgs[n];
+ buildCode.innerHTML=['','<span class="block teal">Set PicXsize</span> · <span class="block teal">Set PicYsize</span>','<span class="block">Add Box</span> · <span class="block blue">W + 1 · L + 1</span>','<span class="block">Add Box</span> · <span class="block blue">W + 20 · L + 18</span>','<span class="block">Repeat 2</span> · <span class="block purple">Add Cylinder</span>'][n];
+ draw('buildDrawing',n===1?'':n===2?'base':'both',148,100,n===4);
+}
+const warmQs=[
+ ['Which variable controls the size of a ring?',['Radius','Colour','Position'],0,'The radius variable controls how large the ring is.'],
+ ['Which coordinate moves a shape up or down?',['X','Y','Z'],2,'The Z coordinate controls vertical movement.'],
+ ['Why did we use repeating letter placements around the ring?',['To place letters around the ring','To delete the ring','To change the background'],0,'Repeating the placement steps creates a pattern around the ring.'],
+ ['Why did we move the ring by height ÷ 2?',['To change its radius','To position it correctly on the workplane','To rotate it'],1,'Moving it by half its height helps position it correctly on the workplane.'],
+ ['What is the benefit of using variables?',['Change a value once and reuse it','Make shapes disappear','Stop the program'],0,'Variables let us update a value in one place and reuse it.']
+];let wi=0,ws=0,wa=false;
+function renderWarm(){let q=warmQs[wi];warmCount.textContent=`QUESTION ${wi+1} OF ${warmQs.length} · ${ws} / ${warmQs.length}`;warmProgress.style.width=((wi+1)/warmQs.length*100)+'%';warmQuestion.textContent=q[0];warmFeedback.textContent='Choose one answer.';warmNext.disabled=true;warmNext.textContent=wi===warmQs.length-1?'See score →':'Next →';warmAnswers.innerHTML='';q[1].forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=a;b.onclick=()=>{if(wa)return;wa=true;[...warmAnswers.children].forEach((x,j)=>{x.disabled=true;if(j===q[2])x.classList.add('correct')});if(i===q[2]){ws++;b.classList.add('correct')}else b.classList.add('wrong');warmFeedback.textContent=q[3];warmCount.textContent=`QUESTION ${wi+1} OF ${warmQs.length} · ${ws} / ${warmQs.length}`;warmNext.disabled=false};warmAnswers.appendChild(b)});wa=false}
+function nextWarm(){if(wi<warmQs.length-1){wi++;renderWarm()}else{warmQuestion.textContent='Warm-up complete!';warmAnswers.innerHTML=`<div class="badge" style="grid-column:1/-1;text-align:center">${ws} / ${warmQs.length} correct</div>`;warmFeedback.textContent='Ready to design your picture frame.';warmNext.disabled=true}}
+const quizQs=[
+ ['What is the job of the overlay?',['It fits over the base','It changes the frame size','It creates the pin pattern'],0,'The overlay is designed to fit over the base.'],
+ ['Which sequence matches the frame-building process?',['Overlay → pins → size variables → base','Size variables → base → overlay → pins','Pins → overlay → base → size variables'],1,'Set the dimensions first, then create the base, add the overlay and repeat the pins.'],
+ ['If the Repeat block runs 4 times, what happens to the pin-making steps?',['They run four times','They run only once','They are skipped'],0,'A Repeat block runs the instructions inside it the specified number of times.']
+];let qi=0,qp=0,qa=false;
+function renderQuiz(){let q=quizQs[qi];quizScore.textContent=`QUESTION ${qi+1} OF ${quizQs.length} · ${qp} POINTS`;quizProgress.style.width=((qi+1)/quizQs.length*100)+'%';quizQuestion.textContent=q[0];quizFeedback.textContent='';quizNext.disabled=true;quizNext.textContent=qi===quizQs.length-1?'Finish →':'Next question →';quizAnswers.innerHTML='';q[1].forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=a;b.onclick=()=>{if(qa)return;qa=true;[...quizAnswers.children].forEach((x,j)=>{x.disabled=true;if(j===q[2])x.classList.add('correct')});if(i===q[2]){qp++;b.classList.add('correct')}else b.classList.add('wrong');quizFeedback.textContent=q[3];quizScore.textContent=`QUESTION ${qi+1} OF ${quizQs.length} · ${qp} POINTS`;quizNext.disabled=false};quizAnswers.appendChild(b)});qa=false}
+function nextQuiz(){if(qi<quizQs.length-1){qi++;renderQuiz()}else{quizQuestion.textContent='You are a Frame Designer!';quizAnswers.innerHTML=`<div class="badge" style="grid-column:1/-1;text-align:center;font-size:22px">${qp} / ${quizQs.length} points</div>`;quizFeedback.textContent='You can explain the frame layers, build order and repeat logic.';quizProgress.style.width='100%';quizNext.textContent='Challenge complete!';quizNext.disabled=false;quizNext.onclick=celebrate}}
+function celebrate(){let layer=confetti;layer.innerHTML='';let colors=['#5E48C4','#FFD071','#59E4FB','#4ADE80','#F87171'];for(let i=0;i<100;i++){let p=document.createElement('i');p.className='confetti-piece';p.style.left=Math.random()*100+'%';p.style.background=colors[i%colors.length];p.style.setProperty('--fall',(2+Math.random()*2)+'s');p.style.setProperty('--drift',((Math.random()-.5)*240)+'px');p.style.animationDelay=Math.random()*.5+'s';layer.appendChild(p)}quizFeedback.innerHTML='<div class="celebration">Picture Frame Designer! Great work!</div>'}
+function restart(){wi=0;ws=0;qi=0;qp=0;qa=false;quizNext.onclick=nextQuiz;renderWarm();renderQuiz();resetSize();showLayer('base');repeatCount.value=2;updatePins();buildStep(1);confetti.innerHTML='';go(0)}
+drawHero();
+draw('layerDrawing','base');
+draw('pinDrawing');
+draw('buildDrawing');
+
+renderWarm();
+renderQuiz();
+updateSize();
+updatePins();
+</script></body></html>
